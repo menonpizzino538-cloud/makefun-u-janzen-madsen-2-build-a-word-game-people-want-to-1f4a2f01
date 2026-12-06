@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordlink Market — a five-day letter market</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>Wordlink Market</h1>
+    <p class="tagline">Five days at the letter market. Chain your words, double your coins.</p>
+  </header>
+
+  <section id="howto" class="panel">
+    <h2>How to play</h2>
+    <ul>
+      <li>Each day you get a rack of <strong>7 letters</strong>. Play up to <strong>3 words</strong> a day.</li>
+      <li>Click letter tiles to build a word, then press <strong>Sell word</strong>.</li>
+      <li><strong>The chain rule:</strong> every word after the first must share at least one letter with the word before it. A linked word pays <strong>double</strong>. A word that shares no letter breaks the chain and pays <strong>half</strong>.</li>
+      <li>One <strong>golden letter</strong> each day is worth double points.</li>
+      <li>After 5 days the market closes and you get your broker title.</li>
+    </ul>
+    <button id="startBtn" type="button">Open the market</button>
+  </section>
+
+  <section id="board" class="panel hidden">
+    <div class="status">
+      <span id="dayLabel">Day 1 of 5</span>
+      <span id="scoreLabel">Coins: 0</span>
+      <span id="chainLabel">Chain: —</span>
+    </div>
+    <div id="rack" class="rack" aria-label="Letter rack"></div>
+    <div id="current" class="current" aria-live="polite">Your word: —</div>
+    <div class="actions">
+      <button id="sellBtn" type="button">Sell word</button>
+      <button id="clearBtn" type="button">Clear</button>
+      <button id="shuffleBtn" type="button">Shuffle rack</button>
+      <button id="nextDayBtn" type="button" disabled>Next day</button>
+    </div>
+    <p id="feedback" class="feedback" aria-live="polite"></p>
+    <h3>Today's sales</h3>
+    <ol id="sales"></ol>
+  </section>
+
+  <section id="over" class="panel hidden">
+    <h2>Market closed</h2>
+    <p id="finalScore"></p>
+    <p id="finalTitle"></p>
+    <button id="againBtn" type="button">Play again</button>
+  </section>
+</main>
+<script type="module" src="game.js"></script>
+</body>
+</html>
